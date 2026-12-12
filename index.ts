@@ -143,7 +143,9 @@ export default function (pi: ExtensionAPI) {
       if (msg.type === "prompt" && typeof msg.message === "string") {
         // Exit kitty's scrollback viewer by switching to private screen mode
         // and back. This snaps to the bottom without clearing scrollback history.
-        process.stdout.write("\x1b[?1049h\x1b[?1049l");
+        if (process.env.TERM === "xterm-kitty" && !process.env.TMUX) {
+          process.stdout.write("\x1b[?1049h\x1b[?1049l");
+        }
         // Only queue as a follow-up while a run is streaming. When idle, omit
         // deliverAs so the prompt starts a turn: omp treats an explicit
         // "followUp" as queue-only even when idle, so the message never runs.
