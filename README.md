@@ -1,5 +1,7 @@
 # pi-nvim
 
+**NB:** I am no longer working on or using this. Feel free to fork it. I will probably not respond to Issues or Pull Requests.
+
 Bridge between [pi](https://github.com/badlogic/pi) coding agent and Neovim. Run pi in one terminal pane and Neovim in another — send files, selections, and prompts from Neovim directly into your running pi session.
 
 ![demo](./demo/demo.gif)
